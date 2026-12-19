@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>跨境合规安检站：常见侵权类型与一票否决审查</title>
+<style>
+  :root {
+    --bg: #eaf5ef;
+    --bg-grid: rgba(18, 112, 86, 0.055);
+    --paper: #fffdf8;
+    --paper-2: #f6fbf8;
+    --ink: #1c2e29;
+    --muted: #5f7770;
+    --line: #c9ddd5;
+    --line-strong: #8fb9ab;
+    --green: #0f7b60;
+    --green-soft: #dff3eb;
+    --stamp: #c93336;
+    --stamp-soft: #fde8e8;
+    --amber: #c98500;
+    --amber-soft: #fff3d6;
+    --navy: #183a52;
+    --navy-soft: #e3f0f8;
+    --shadow: 0 10px 26px rgba(24, 58, 82, 0.09);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; overflow-x: hidden; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background:
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px) 0 0 / 26px 26px,
+      linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0 / 26px 26px,
+      radial-gradient(circle at 88% 4%, #fff7df 0%, transparent 28%),
+      radial-gradient(circle at 6% 8%, #d8f1e8 0%, transparent 32%),
+      var(--bg);
+    min-height: 100vh;
+    padding: 20px 14px 64px;
+  }
+
+  .wrap { max-width: 1320px; margin: 0 auto; }
+
+  /* 警戒顶条 */
+  .caution-bar {
+    height: 12px;
+    border-radius: 999px;
+    background: repeating-linear-gradient(
+      135deg,
+      #f2b90d 0, #f2b90d 14px,
+      #263632 14px, #263632 28px
+    );
+    margin-bottom: 14px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+  }
+
+  /* 顶部标题卡 */
+  .header-card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 6px 6px 0 rgba(24, 58, 82, 0.14);
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-card::after {
+    content: "CHECKPOINT · IP SCREENING";
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgba(28, 46, 41, 0.25);
+    font-weight: 800;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid #a9d8c8;
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: clamp(21px, 3vw, 31px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .header-card p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 760px;
+  }
+
+  .product-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .prod-tab {
+    border: 1.5px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(28,46,41,0.2);
+    transition: 0.15s;
+    min-height: 38px;
+  }
+
+  .prod-tab:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 rgba(28,46,41,0.25); }
+  .prod-tab.active { background: var(--ink); color: #fff; box-shadow: none; transform: none; }
+
+  /* 主双栏 */
+  .layout {
+    display: grid;
+    grid-template-columns: 1.14fr 0.86fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+  .card {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 rgba(24, 58, 82, 0.12);
+    padding: 16px;
+    min-width: 0;
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1.5px dashed var(--line-strong);
+  }
+
+  .card-head h2 {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .card-head .meta {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  /* 产品档案 */
+  .dossier {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .dossier-item {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .dossier-item.full { grid-column: 1 / -1; }
+  .dossier-item .k { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; font-weight: 700; }
+  .dossier-item .v { font-size: 13.5px; color: var(--ink); font-weight: 800; }
+  .dossier-item .v.warn { color: var(--stamp); }
+  .dossier-item .v.ok { color: var(--green); }
+
+  /* 五条安检通道 */
+  .channel-list { display: flex; flex-direction: column; gap: 9px; }
+
+  .channel {
+    border: 1.5px solid var(--line-strong);
+    background: #fff;
+    border-radius: 12px;
+    padding: 11px 12px;
+    position: relative;
+    transition: 0.2s;
+  }
+
+  .channel.scanned { border-color: var(--green); }
+  .channel.high { border-color: var(--stamp); background: var(--stamp-soft); }
+  .channel.controlled { border-color: var(--amber); background: #fffaf0; }
+
+  .ch-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+
+  .ch-name {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ch-code {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 10px;
+    background: var(--ink);
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .ch-status {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    background: var(--paper-2);
+  }
+
+  .ch-status.low { color: var(--green); border-color: #8bcbb5; background: var(--green-soft); }
+  .ch-status.controlled { color: #8a5a00; border-color: #e2bd6a; background: var(--amber-soft); }
+  .ch-status.high { color: var(--stamp); border-color: #e49a9c; background: #fff0f0; }
+
+  .ch-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+
+  .ch-info .k { color: var(--muted); font-size: 11px; display: block; margin-bottom: 1px; }
+  .ch-info .v { color: var(--ink); font-weight: 600; }
+
+  .ch-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .scan-btn, .judge-btn {
+    border: 1px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 34px;
+  }
+
+  .scan-btn { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .scan-btn:hover { filter: brightness(1.08); }
+
+  .judge-btn:hover { background: var(--paper-2); }
+  .judge-btn.low.active { background: var(--green); color: #fff; border-color: var(--green); }
+  .judge-btn.ctrl.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .judge-btn.high.active { background: var(--stamp); color: #fff; border-color: var(--stamp); }
+
+  .evidence-note {
+    margin-top: 7px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #455d56;
+    background: rgba(255,255,255,0.7);
+    border-left: 3px solid var(--line-strong);
+    padding: 5px 8px;
+    border-radius: 0 6px 6px 0;
+    display: none;
+  }
+
+  .channel.scanned .evidence-note,
+  .channel.high .evidence-note,
+  .channel.controlled .evidence-note { display: block; }
+
+  /* 右侧闸机 */
+  .gate-panel {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 5px 5px 0 rgba(24, 58, 82, 0.12);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gate-visual {
+    background: #14251f;
+    color: #e6fff6;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    position: relative;
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 2px solid #0c1613;
+  }
+
+  .gate-lamp {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 4px solid #d7e9e2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    transition: 0.2s;
+    background: #445b53;
+    color: #cfe2db;
+    box-shadow: 0 0 0 5px rgba(255,255,255,0.05);
+  }
+
+  .gate-lamp.safe { background: #12a374; color: #fff; box-shadow: 0 0 22px rgba(18,163,116,0.8); }
+  .gate-lamp.wait { background: #b07c10; color: #fff; box-shadow: 0 0 18px rgba(176,124,16,0.7); }
+  .gate-lamp.block { background: #e03c40; color: #fff; box-shadow: 0 0 28px rgba(224,60,64,0.9); animation: pulseRed 0.9s infinite alternate; }
+
+  @keyframes pulseRed {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+
+  .gate-title {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+
+  .gate-sub {
+    font-size: 12px;
+    color: #a9c7bd;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .stamp-overlay {
+    position: absolute;
+    right: 14px;
+    top: 12px;
+    transform: rotate(-12deg);
+    border: 3px solid #ff7b7e;
+    color: #ff7b7e;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s;
+  }
+
+  .stamp-overlay.show { opacity: 1; }
+
+  /* 执行流程条 */
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .flow-step {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 5px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    line-height: 1.3;
+    position: relative;
+  }
+
+  .flow-step.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .flow-step.blocked {
+    background: var(--stamp);
+    color: #fff;
+    border-color: var(--stamp);
+  }
+
+  .flow-step.done {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: #8bcbb5;
+  }
+
+  /* 证据归档 */
+  .archive-box {
+    background: var(--paper-2);
+    border: 1.5px dashed var(--line-strong);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .archive-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .archive-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .archive-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .archive-item input { width: 16px; height: 16px; accent-color: var(--green); }
+
+  /* 输出建议 */
+  .result-box {
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .result-row:last-child { border-bottom: none; }
+  .result-row .k { color: var(--muted); font-weight: 700; flex-shrink: 0; }
+  .result-row .v { font-weight: 800; text-align: right; }
+
+  .result-tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .tag-eliminate { background: var(--stamp-soft); color: var(--stamp); border: 1px solid #e49a9c; }
+  .tag-keep { background: var(--green-soft); color: var(--green); border: 1px solid #8bcbb5; }
+  .tag-watch { background: var(--amber-soft); color: #8a5a00; border: 1px solid #e2bd6a; }
+
+  /* 持续监控 */
+  .monitor-box {
+    background: var(--navy-soft);
+    border: 1px solid #b6d3e6;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .monitor-box h3 { font-size: 13px; color: var(--navy); margin-bottom: 6px; }
+  .monitor-btns { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+
+  .monitor-btn {
+    border: 1px solid var(--navy);
+    background: #fff;
+    color: var(--navy);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 34px;
+  }
+
+  .monitor-btn:hover { background: #eef6fc; }
+  .monitor-log { margin-top: 8px; font-size: 12px; line-height: 1.55; color: #294c63; min-height: 18px; }
+
+  /* 小测 */
+  .quiz-box {
+    background: var(--paper-2);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .quiz-box h3 { font-size: 13px; line-height: 1.5; margin-bottom: 8px; color: var(--ink); }
+  .quiz-btns { display: flex; flex-direction: column; gap: 6px; }
+
+  .quiz-btn {
+    text-align: left;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    line-height: 1.45;
+  }
+
+  .quiz-btn:hover { border-color: var(--green); background: var(--green-soft); }
+  .quiz-fb { margin-top: 8px; font-size: 12px; font-weight: 800; line-height: 1.55; min-height: 18px; }
+
+  .hint-bar {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+    background: var(--paper-2);
+    border: 1px dashed var(--line-strong);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px 9px 40px; }
+    .header-card, .card, .gate-panel { padding: 13px; }
+    .dossier, .ch-info, .archive-grid { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: repeat(2, 1fr); }
+    .flow-step:last-child { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="caution-bar"></div>
+
+  <header class="header-card">
+    <div>
+      <div class="kicker">项目三 · 任务五 · 一（一）常见侵权类型</div>
+      <h1>跨境合规安检站：侵权风险一票否决审查</h1>
+      <p>对候选产品逐项进行知识产权扫描：外观设计专利、发明专利、商标权、著作权、不正当竞争。任一维度为高风险，立即触发“一票否决”；低风险/可控风险则归档并持续监控权利状态。</p>
+    </div>
+    <div class="product-tabs" id="productTabs"></div>
+  </header>
+
+  <div class="layout">
+    <!-- 左：产品与安检通道 -->
+    <div class="col">
+      <section class="card">
+        <div class="card-head">
+          <h2>① 候选产品档案</h2>
+          <span class="meta" id="productCode">CASE-A</span>
+        </div>
+        <div class="dossier" id="dossier"></div>
+        <div class="hint-bar">
+          操作：点击每条通道的“X光扫描”，查看该维度的高风险表现；然后选择判定（低风险 / 可控需授权 / 高风险）。任一高风险会直接锁死闸机。
+        </div>
+        <div class="channel-list" id="channelList"></div>
+      </section>
+    </div>
+
+    <!-- 右：闸机与结论 -->
+    <div class="col">
+      <section class="gate-panel">
+        <div class="gate-visual">
+          <div class="stamp-overlay" id="stampOverlay">一票否决</div>
+          <div class="gate-lamp wait" id="gateLamp">?</div>
+          <div class="gate-title" id="gateTitle">等待扫描</div>
+          <div class="gate-sub" id="gateSub">请先完成5类侵权通道扫描判定</div>
+        </div>
+
+        <div class="flow-steps" id="flowSteps">
+          <div class="flow-step active">1 初步筛选</div>
+          <div class="flow-step">2 知识产权检索</div>
+          <div class="flow-step">3 风险评估</div>
+          <div class="flow-step">4 一票否决</div>
+          <div class="flow-step">5 存档记录</div>
+        </div>
+
+        <div class="archive-box">
+          <div class="archive-title">
+            <span>合规证据留存（全流程归档）</span>
+            <span id="archiveProgress" style="color:var(--green);">0/4</span>
+          </div>
+          <div class="archive-grid" id="archiveGrid"></div>
+        </div>
+
+        <div class="result-box">
+          <div class="result-row">
+            <span class="k">扫描进度</span>
+            <span class="v" id="scanProgress">0 / 5 类</span>
+          </div>
+          <div class="result-row">
+            <span class="k">高风险维度</span>
+            <span class="v" id="highList">无</span>
+          </div>
+          <div class="result-row">
+            <span class="k">处理建议</span>
+            <span class="v" id="suggestion"><span class="result-tag tag-watch">审查中</span></span>
+          </div>
+          <div class="result-row">
+            <span class="k">工单结论</span>
+            <span class="v" id="workConclusion">待判定</span>
+          </div>
+        </div>
+
+        <div class="monitor-box">
+          <h3>低风险 / 可控风险：持续监控权利状态</h3>
+          <div style="font-size:12px;color:#365b73;line-height:1.55;">
+            低风险产品不是一劳永逸，需定期跟踪专利新增、商标异议、版权投诉等变化；发现风险上升及时重新评估。
+          </div>
+          <div class="monitor-btns">
+            <button class="monitor-btn" onclick="triggerMonitor('patent')">模拟新增近似外观专利</button>
+            <button class="monitor-btn" onclick="triggerMonitor('trademark')">模拟商标异议/投诉</button>
+            <button class="monitor-btn" onclick="triggerMonitor('copyright')">模拟版权下架通知</button>
+            <button class="monitor-btn" onclick="resetMonitor()">重置监控</button>
+          </div>
+          <div class="monitor-log" id="monitorLog">等待进入持续监控阶段。</div>
+        </div>
+
+        <div class="quiz-box">
+          <h3>随堂判断：如果产品在包装装潢、商品名称上模仿知名品牌，造成来源混淆，主要涉及哪类风险？</h3>
+          <div class="quiz-btns">
+            <button class="quiz-btn" onclick="checkQuiz(false)">A. 发明专利</button>
+            <button class="quiz-btn" onclick="checkQuiz(false)">B. 著作权</button>
+            <button class="quiz-btn" onclick="checkQuiz(true)">C. 不正当竞争（及可能叠加商标/装潢侵权）</button>
+          </div>
+          <div class="quiz-fb" id="quizFb"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const RISK_TYPES = [
+    {
+      id: 'design',
+      code: 'R01',
+      name: '外观设计专利',
+      points: '产品形状、图案、色彩及其组合',
+      high: '与有效专利外观相同或高度近似'
+    },
+    {
+      id: 'invention',
+      code: 'R02',
+      name: '发明专利',
+      points: '产品功能、结构、材料、方法等技术方案',
+      high: '使用他人专利技术方案或工艺'
+    },
+    {
+      id: 'trademark',
+      code: 'R03',
+      name: '商标权',
+      points: '产品名称、LOGO、图形、包装、装潢等标识',
+      high: '相同或近似商标用于相同或类似类别'
+    },
+    {
+      id: 'copyright',
+      code: 'R04',
+      name: '著作权',
+      points: '图片、文案、包装、插画、字体、软件等',
+      high: '盗用他人图片、文案或原创内容'
+    },
+    {
+      id: 'unfair',
+      code: 'R05',
+      name: '不正当竞争',
+      points: '商品名称、包装装潢、市场来源混淆等',
+      high: '虚假宣传、模仿知名产品、混淆来源'
+    }
+  ];
+
+  const ARCHIVE_ITEMS = [
+    { id: 'search', name: '检索记录（专利/商标/版权）' },
+    { id: 'assess', name: '风险评估记录（相似度/等级）' },
+    { id: 'auth', name: '授权文件（品牌/专利许可等）' },
+    { id: 'comm', name: '沟通记录（与权利人或供应商确认）' }
+  ];
+
+  const PRODUCTS = {
+    A: {
+      code: 'CASE-A',
+      name: '产品A · 外观相似款',
+      category: '家居小电器 / 目标市场：美国',
+      desc: '外观与知名品牌高度相似，供应商无法提供授权证明。',
+      ipInfo: '外观高度近似；授权链缺失',
+      preset: {
+        design: 'high',
+        invention: 'low',
+        trademark: 'high',
+        copyright: 'low',
+        unfair: 'high'
+      },
+      notes: {
+        design: '外观轮廓、按键布局与在售有效外观专利高度近似，供应商未提供外观专利规避说明。',
+        trademark: '机身LOGO与知名商标图形近似，无法提供品牌授权书。',
+        unfair: '包装装潢刻意模仿知名品牌配色与版式，易造成来源混淆。'
+      }
+    },
+    B: {
+      code: 'CASE-B',
+      name: '产品B · 常规日用品',
+      category: '家居日用 / 目标市场：欧盟',
+      desc: '未发现明显侵权风险，供应商可提供基础材质与合规文件。',
+      ipInfo: '未发现明显侵权风险',
+      preset: {
+        design: 'low',
+        invention: 'low',
+        trademark: 'low',
+        copyright: 'low',
+        unfair: 'low'
+      },
+      notes: {
+        design: '检索未见相同或高度近似有效外观专利。',
+        invention: '使用通用结构与公开工艺，未见专利技术方案。',
+        trademark: '产品名称与图形已做初筛，未见相同近似商标。',
+        copyright: '图片与说明书为原创或已购授权素材。',
+        unfair: '包装装潢为通用风格，未见明显混淆来源。'
+      }
+    },
+    C: {
+      code: 'CASE-C',
+      name: '产品C · 原创设计款',
+      category: '户外配件 / 目标市场：美国',
+      desc: '未发现明显侵权风险，外观与文案为团队原创，但需持续监控。',
+      ipInfo: '未发现明显侵权风险；建议持续监控',
+      preset: {
+        design: 'low',
+        invention: 'low',
+        trademark: 'controlled',
+        copyright: 'low',
+        unfair: 'low'
+      },
+      notes: {
+        trademark: '商标近似检索存在少量擦边图形，建议补充正式商标检索并保留沟通记录。'
+      }
+    }
+  };
+
+  let currentKey = 'A';
+  let state = {
+    judged: {},      // id -> 'low' | 'controlled' | 'high'
+    scanned: {},     // id -> true
+    archive: {},     // id -> true
+    monitorAlert: null
+  };
+
+  const productTabs = document.getElementById('productTabs');
+  const dossierEl = document.getElementById('dossier');
+  const channelListEl = document.getElementById('channelList');
+  const archiveGridEl = document.getElementById('archiveGrid');
+
+  function renderTabs() {
+    productTabs.innerHTML = Object.entries(PRODUCTS).map(([k, p]) => `
+      <button class="prod-tab ${k === currentKey ? 'active' : ''}" onclick="selectProduct('${k}')">
+        ${p.name.split(' · ')[0]}
+      </button>
+    `).join('');
+  }
+
+  function selectProduct(key) {
+    currentKey = key;
+    const p = PRODUCTS[key];
+    state = {
+      judged: {},
+      scanned: {},
+      archive: {},
+      monitorAlert: null
+    };
+    document.getElementById('monitorLog').textContent = '等待进入持续监控阶段。';
+    document.getElementById('quizFb').textContent = '';
+    document.getElementById('productCode').textContent = p.code;
+    renderTabs();
+    renderDossier();
+    renderChannels();
+    renderArchive();
+    updateGate();
+  }
+
+  function renderDossier() {
+    const p = PRODUCTS[currentKey];
+    const warn = currentKey === 'A';
+    dossierEl.innerHTML = `
+      <div class="dossier-item">
+        <div class="k">候选产品</div>
+        <div class="v">${p.name}</div>
+      </div>
+      <div class="dossier-item">
+        <div class="k">品类 / 目标市场</div>
+        <div class="v">${p.category}</div>
+      </div>
+      <div class="dossier-item full">
+        <div class="k">已知情况</div>
+        <div class="v ${warn ? 'warn' : 'ok'}">${p.desc}</div>
+      </div>
+      <div class="dossier-item full">
+        <div class="k">初步侵权筛查信息</div>
+        <div class="v ${warn ? 'warn' : 'ok'}">${p.ipInfo}</div>
+      </div>
+    `;
+  }
+
+  function renderChannels() {
+    const p = PRODUCTS[currentKey];
+    channelListEl.innerHTML = RISK_TYPES.map(rt => {
+      const j = state.judged[rt.id];
+      const scanned = !!state.scanned[rt.id];
+      const cls = j === 'high' ? 'high' : j === 'controlled' ? 'controlled' : scanned ? 'scanned' : '';
+      const statusText =
+        j === 'high' ? '高风险' :
+        j === 'controlled' ? '可控风险' :
+        j === 'low' ? '低风险' : '未判定';
+      const statusCls =
+        j === 'high' ? 'high' :
+        j === 'controlled' ? 'controlled' :
+        j === 'low' ? 'low' : '';
+      const note = scanned || j ? (p.notes[rt.id] || '已按高风险表现完成比对，请结合检索记录判定。') : '';
+
+      return `
+        <div class="channel ${cls}" id="ch-${rt.id}">
+          <div class="ch-top">
+            <div class="ch-name">
+              <span class="ch-code">${rt.code}</span>${rt.name}
+            </div>
+            <span class="ch-status ${statusCls}">${statusText}</span>
+          </div>
+          <div class="ch-info">
+            <div><span class="k">识别要点</span><span class="v">${rt.points}</span></div>
+            <div><span class="k">高风险表现</span><span class="v" style="color:var(--stamp);">${rt.high}</span></div>
+          </div>
+          <div class="ch-actions">
+            <button class="scan-btn" onclick="scanChannel('${rt.id}')">${scanned ? '重新扫描' : 'X光扫描'}</button>
+            <button class="judge-btn low ${j === 'low' ? 'active' : ''}" onclick="judge('${rt.id}','low')">低风险</button>
+            <button class="judge-btn ctrl ${j === 'controlled' ? 'active' : ''}" onclick="judge('${rt.id}','controlled')">可控（需授权/确认）</button>
+            <button class="judge-btn high ${j === 'high' ? 'active' : ''}" onclick="judge('${rt.id}','high')">高风险</button>
+          </div>
+          <div class="evidence-note">${note ? '📎 评估记录：' + note : ''}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function scanChannel(id) {
+    state.scanned[id] = true;
+    // 扫描后不自动替用户决定，但给A产品可一键按实情，也可让用户选
+    renderChannels();
+    updateGate();
+  }
+
+  function judge(id, level) {
+    state.scanned[id] = true;
+    state.judged[id] = level;
+    if (level === 'high') {
+      state.monitorAlert = null;
+    }
+    renderChannels();
+    updateGate();
+  }
+
+  function renderArchive() {
+    archiveGridEl.innerHTML = ARCHIVE_ITEMS.map(a => `
+      <label class="archive-item">
+        <input type="checkbox" ${state.archive[a.id] ? 'checked' : ''} onchange="toggleArchive('${a.id}', this.checked)">
+        <span>${a.name}</span>
+      </label>
+    `).join('');
+    const count = Object.values(state.archive).filter(Boolean).length;
+    document.getElementById('archiveProgress').textContent = `${count}/4`;
+  }
+
+  function toggleArchive(id, checked) {
+    state.archive[id] = checked;
+    renderArchive();
+    updateGate();
+  }
+
+  function getArchiveCount() {
+    return Object.values(state.archive).filter(Boolean).length;
+  }
+
+  function updateGate() {
+    const p = PRODUCTS[currentKey];
+    const judgedIds = Object.keys(state.judged);
+    const highIds = RISK_TYPES.filter(rt => state.judged[rt.id] === 'high').map(rt => rt.name);
+    const ctrlIds = RISK_TYPES.filter(rt => state.judged[rt.id] === 'controlled').map(rt => rt.name);
+    const allJudged = judgedIds.length === RISK_TYPES.length;
+    const archiveCount = getArchiveCount();
+
+    document.getElementById('scanProgress').textContent = `${judgedIds.length} / 5 类`;
+    document.getElementById('highList').textContent = highIds.length ? highIds.join('、') : '无';
+
+    // 流程步高亮
+    const steps = document.querySelectorAll('#flowSteps .flow-step');
+    steps.forEach(s => s.className = 'flow-step');
+
+    if (highIds.length > 0) {
+      steps[0].classList.add('done');
+      steps[1].classList.add('done');
+      steps[2].classList.add('done');
+      steps[3].classList.add('blocked');
+      steps[4].classList.add('active');
+    } else if (allJudged) {
+      steps[0].classList.add('done');
+      steps[1].classList.add('done');
+      steps[2].classList.add('done');
+      steps[3].classList.add('done');
+      steps[4].classList.add(archiveCount === 4 ? 'done' : 'active');
+    } else {
+      steps[0].classList.add('active');
+      if (judgedIds.length >= 3) steps[1].classList.add('done');
+      if (judgedIds.length >= 4) steps[2].classList.add('active');
+    }
+
+    const gateLamp = document.getElementById('gateLamp');
+    const gateTitle = document.getElementById('gateTitle');
+    const gateSub = document.getElementById('gateSub');
+    const stampOverlay = document.getElementById('stampOverlay');
+    const suggestionEl = document.getElementById('suggestion');
+    const workConclusionEl = document.getElementById('workConclusion');
+
+    if (highIds.length > 0) {
+      gateLamp.className = 'gate-lamp block';
+      gateLamp.textContent = '×';
+      gateTitle.textContent = '一票否决：禁止进入下一步';
+      gateSub.textContent = `高风险维度：${highIds.join('、')}。不得进入设计、打样、备货或上架。`;
+      stampOverlay.classList.add('show');
+
+      suggestionEl.innerHTML = '<span class="result-tag tag-eliminate">直接淘汰</span>';
+      workConclusionEl.textContent = '淘汰（高侵权风险一票否决）';
+
+      // 证据归档要求
+      if (archiveCount < 4) {
+        gateSub.textContent += ` 仍需补齐合规归档（${archiveCount}/4）。`;
+      }
+      document.getElementById('monitorLog').textContent = '已触发一票否决，不进入持续监控放行流程；请归档检索、评估、沟通记录后终止。';
+    } else if (allJudged) {
+      stampOverlay.classList.remove('show');
+      if (archiveCount < 4) {
+        gateLamp.className = 'gate-lamp wait';
+        gateLamp.textContent = '!';
+        gateTitle.textContent = '低风险/可控，但证据未归档完整';
+        gateSub.textContent = `已完成5类判定，但证据留存 ${archiveCount}/4。检索、评估、授权或沟通记录齐备后方可放行。`;
+        suggestionEl.innerHTML = '<span class="result-tag tag-watch">待归档放行</span>';
+        workConclusionEl.textContent = '暂缓放行：补齐合规证据';
+      } else {
+        gateLamp.className = 'gate-lamp safe';
+        gateLamp.textContent = '✓';
+        gateTitle.textContent = '准予进入下一环节并持续监控';
+        gateSub.textContent = ctrlIds.length
+          ? `可控维度：${ctrlIds.join('、')}，需取得授权/确认并持续跟踪权利状态变化。`
+          : '未发现高风险侵权维度，合规证据已归档，进入持续监控。';
+        suggestionEl.innerHTML = '<span class="result-tag tag-keep">保留 / 持续监控</span>';
+        workConclusionEl.textContent = '保留（低风险/可控风险，持续监控）';
+        if (!state.monitorAlert) {
+          document.getElementById('monitorLog').textContent = '已进入持续监控：定期跟踪专利、商标、版权权利状态变化。';
+        }
+      }
+    } else {
+      stampOverlay.classList.remove('show');
+      gateLamp.className = 'gate-lamp wait';
+      gateLamp.textContent = '?';
+      gateTitle.textContent = '等待完成五类通道扫描';
+      gateSub.textContent = `已判定 ${judgedIds.length}/5 类。任一维度高风险将立即一票否决。`;
+      suggestionEl.innerHTML = '<span class="result-tag tag-watch">审查中</span>';
+      workConclusionEl.textContent = '待判定';
+      document.getElementById('monitorLog').textContent = '等待完成全部5类侵权判定。';
+    }
+
+    // 监控模拟
+    if (state.monitorAlert) {
+      const m = state.monitorAlert;
+      gateLamp.className = 'gate-lamp block';
+      gateLamp.textContent = '!';
+      gateTitle.textContent = '监控预警：发现新增风险，需重新评估';
+      gateSub.textContent = m;
+      suggestionEl.innerHTML = '<span class="result-tag tag-eliminate">暂停并重评</span>';
+      workConclusionEl.textContent = '风险上升，重新进入评估';
+      document.getElementById('monitorLog').textContent = m;
+    }
+  }
+
+  function triggerMonitor(type) {
+    const map = {
+      patent: '监控预警：同类目出现新增近似外观专利，原“低风险”结论需重新评估。',
+      trademark: '监控预警：收到商标异议/投诉，需核查授权链并暂停推广。',
+      copyright: '监控预警：收到版权下架通知，需核查图片/文案/字体授权。'
+    };
+    state.monitorAlert = map[type] || '监控预警：发现权利状态变化。';
+    updateGate();
+  }
+
+  function resetMonitor() {
+    state.monitorAlert = null;
+    document.getElementById('monitorLog').textContent = '监控预警已重置，请结合最新权利状态复核。';
+    updateGate();
+  }
+
+  function checkQuiz(correct) {
+    const fb = document.getElementById('quizFb');
+    if (correct) {
+      fb.style.color = 'var(--green)';
+      fb.textContent = '✅ 正确。模仿知名商品名称、包装装潢并造成来源混淆，属于不正当竞争；若同时使用近似商标或装潢，也可能叠加商标权风险。';
+    } else {
+      fb.style.color = 'var(--stamp)';
+      fb.textContent = '❌ 再判断：该情形核心是“市场来源混淆/模仿知名产品”，对应不正当竞争；不能仅归为发明专利或著作权。';
+    }
+  }
+
+  // 初始化
+  selectProduct('A');
+</script>
+</body>
+</html>
